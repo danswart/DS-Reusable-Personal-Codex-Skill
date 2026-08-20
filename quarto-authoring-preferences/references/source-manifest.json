@@ -1,0 +1,11 @@
+{
+  "asset_version": "2026-07-15",
+  "files": {
+    "assets/project-support/html/header.html": "fa714227d58324eaf171c26d91906eca3e3903f9408d8012048d08cbc788855f",
+    "assets/project-support/html/r-colors.css": "402830f7e0968556dcd0969f72a45cb15790b4b46626054c96b3a9c5a873654c",
+    "assets/project-support/html/reference-backlinks.js": "93f421c2cc2eadc2107b20aaa8ec30c20360d6bf9e0bec921e575943817e42c0",
+    "assets/project-support/html/swart.css": "e487d8d46e8154e9d54a352021ca02321cbbd8aa7cdda475ff4d88f532485bed",
+    "assets/project-support/html/tachyons.min.css": "f7b6d92ab3b7fc32b9bab4f1ee1d7da03ab85a52ed26bc4548042e29575d01ea",
+    "assets/project-support/xaringan/xaringan-themer.css": "6c6eb3399e4510099d1634052c1e0e085f29502378f388b64fb0914292f35a32"
+  }
+}

@@ -1,0 +1,529 @@
+I want to create a reusable personal Codex skill that applies my established
+Quarto and R authoring preferences whenever Codex creates, revises,
+standardizes, or synchronizes one of my QMD documents or Quarto projects.
+
+I previously maintained these preferences by copying YAML, setup chunks,
+styling chunks, CSS, and configuration files into every new project. The goal
+is to preserve that accumulated knowledge in a reliable skill so I do not have
+to repeat the copy-and-paste process.
+
+Use the skill-creation workflow for this task. Begin by inspecting and
+classifying everything I provide. Advise me about the proposed design and
+classification before creating or modifying the skill.
+
+Do not discard, simplify, or rewrite one of my preferences merely because it
+appears unnecessary. First explain:
+
+1. what the preference does;
+2. whether it is safe in interactive and noninteractive Quarto execution;
+3. whether it belongs in every project or only certain project types;
+4. whether it should live in QMD YAML, project YAML, an R setup file, a styling
+   file, CSS, JavaScript, a skill reference, or a skill asset;
+5. what would be gained or lost by changing it; and
+6. your recommended treatment.
+
+Preserve my intended appearance and behavior. Flag genuine concerns such as
+embedded credentials, machine-specific paths, obsolete options, incompatible
+graphics devices, silent overwrites, or settings that could break HTML,
+RevealJS, Typst, or noninteractive rendering.
+
+The finished system must support both:
+
+1. creating a new QMD or Quarto project using my current preferences; and
+2. synchronizing an existing project with newer versions of those preferences.
+
+Requirements
+
+- Create a normal personal Codex skill, not a gallery artifact-template skill.
+- Unless I direct otherwise, place it in my personal Codex skills directory so
+  it can be automatically discovered in future sessions.
+- Give the skill a broad and accurate trigger description. It should apply
+  whenever Codex creates or substantially revises a QMD, Quarto report,
+  code-along workbook, tutorial, analytical report, RevealJS presentation, or
+  related Quarto project for me.
+- The skill must treat the files attached to this request as the authoritative
+  starting versions of my support files.
+- Store exact reusable support files as skill assets rather than recreating
+  them from prose.
+- Preserve original reference copies while developing the skill.
+- Never embed API keys, passwords, tokens, or other credentials in generated
+  QMDs or support files.
+- Use environment variables for credentials and document the expected variable
+  names without exposing their values.
+- Do not overwrite an existing project file silently.
+- Detect local modifications before synchronizing a managed file.
+- Report conflicts and preserve project-specific changes.
+- Create deterministic scripts for project creation, synchronization, and
+  validation when that is more reliable than prose instructions.
+- Include version or checksum information so an existing project can be
+  compared with the current skill-owned assets.
+- Validate the finished skill with the official skill validator.
+- Test its creation workflow in a temporary sample project.
+- Test its synchronization behavior, including a locally modified support file.
+- Render representative QMD output when the required local dependencies are
+  available.
+- Do not modify any unrelated existing project while building or testing the
+  skill.
+
+Preference categories
+
+Classify each supplied item into one of these groups:
+
+1. Universal preferences that should always be applied.
+2. Output-format preferences:
+   - HTML report
+   - RevealJS presentation
+   - Typst or print output
+   - other formats found in my materials
+3. Feature-specific preferences activated when relevant code or packages are
+   detected, including:
+   - DT
+   - Shiny
+   - tigris or mapping
+   - mapview
+   - survey or srvyr
+   - download buttons
+   - ggplot2
+   - flextable
+   - other features found in my materials
+4. Optional recipes retained for future use but not executed automatically.
+5. Unsafe, obsolete, conflicting, or machine-specific settings requiring my
+   decision.
+
+Desired skill organization
+
+Consider an organization similar to:
+
+skill-name/
+├── SKILL.md
+├── agents/
+│   └── openai.yaml
+├── scripts/
+│   ├── create_qmd_project.*
+│   ├── sync_qmd_project.*
+│   └── validate_qmd_project.*
+├── assets/
+│   ├── templates/
+│   └── project-support/
+└── references/
+    ├── yaml-preferences.md
+    ├── setup-preferences.md
+    ├── styling-preferences.md
+    ├── dt-preferences.md
+    ├── shiny-preferences.md
+    ├── mapping-preferences.md
+    ├── download-preferences.md
+    └── format-specific-preferences.md
+
+This is a suggested organization, not a requirement. Recommend a smaller or
+different structure if my supplied materials justify it.
+
+Generated-project behavior
+
+The skill should determine whether the requested deliverable is:
+
+- a standalone QMD;
+- an HTML report;
+- a code-along workbook;
+- an analytical report;
+- a RevealJS presentation;
+- a Typst/print document;
+- a multi-document Quarto project; or
+- another format represented in my materials.
+
+It should then:
+
+1. select the appropriate base YAML and setup;
+2. insert universal preferences;
+3. detect and add relevant feature-specific preferences;
+4. copy every required support file into the proper project location;
+5. use portable project-relative references;
+6. confirm that all referenced files exist;
+7. preserve document-specific title, subtitle, author, analytical requirements,
+   and content;
+8. render and validate the requested output; and
+9. report which universal, format-specific, and feature-specific preferences
+   were applied.
+
+For projects with multiple QMD files, evaluate whether shared preferences
+belong in `_quarto.yml`, `R/quarto_setup.R`, `R/quarto_styling.R`, or other
+shared project files. For standalone documents, preserve sufficient YAML and
+setup information for the QMD to work independently.
+
+Decision point before implementation
+
+First produce a proposed preference inventory containing:
+
+- supplied item;
+- current location;
+- purpose;
+- recommended destination;
+- universal, format-specific, feature-specific, optional, or problematic;
+- whether it should be copied verbatim or adapted;
+- dependencies;
+- portability considerations;
+- recommendation and rationale.
+
+Also propose:
+
+- the skill name;
+- its trigger description;
+- its folder structure;
+- supported QMD/project variants;
+- the managed-file update policy;
+- how local modifications will be detected;
+- how versions or checksums will be recorded;
+- the creation workflow;
+- the synchronization workflow; and
+- the validation and testing plan.
+
+Stop after presenting that proposal and wait for my approval before creating the
+skill.
+
+Attached files
+
+I have attached the following six configuration/support files:
+
+1. [header.html]
+2. [r-colors.css]
+3. [reference-backlinks.js]
+4. [swart.css]
+5. [tachyons.min.css]
+6. [xaringan-themer.css]
+
+Treat the attachments as read-only source material until I approve the proposed
+skill design.
+
+Current YAML presets
+
+Paste my current YAML below exactly as I use it:
+
+--- BEGIN YAML PRESETS ---
+
+---
+title: "Standardized Project Files"
+subtitle: ""
+description: ""
+authors:
+  - name: "Dan Swart, CPA (ret)"
+date: today
+date-format: long
+# bibliography: manual-refs.bib
+format:
+  html:
+    resources:
+      - reference-backlinks.js
+    include-after-body:
+      - text: |
+          # <script type="text/javascript" src="reference-backlinks.js"></script>
+    default: true
+    code-copy: true
+    code-link: true        # This adds individual buttons
+    code-fold: true        # Hide code by default, show on click
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-block-bg: "#FAEBD7"
+    code-block-border-left: "#31BAE9"
+    embed-resources: true     # Set to 'false' for drafts. Override if you're NOT sharing output
+    include-in-header:
+      - text:
+          <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Fira+Mono&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Cabin&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
+      - header.html
+    css:
+      - swart.css
+      - tachyons.min.css
+      - r-colors.css
+    fontsize: 18pt
+    lightbox: true
+    page-layout: full
+    fig-width: 13
+    fig-height: 8
+    fig-dpi: 300
+    html-math-method: katex
+    df-print: paged
+    toc: true
+    toc-float: true
+    citeproc: true
+    link-citations: true
+    linestretch: 1.0
+
+
+
+  typst:
+    fig-width: 13
+    fig-height: 8
+    fig-dpi: 300
+    margin:
+      x: 1in
+      y: 1in
+    toc: true
+    fontsize: 16pt
+    mainfont: "Cabin"
+
+
+
+  revealjs:
+    slide-number: true
+    transition: fade
+    code-overflow: wrap
+    center: true
+    smaller: true
+    scrollable: true
+    chalkboard: true
+    multiplex: false
+    theme: solarized
+    reference-location: margin
+    logo: img/red-cross-640-435.png
+    footer: "Footer text"
+    code-block-height: 650px
+
+
+
+  # docx:
+  #   highlight-style: github
+  #   fig_caption: true
+
+
+
+editor: source
+
+quarto:
+  render:
+    cache-refresh: true
+
+
+# for .qmd filesd
+execute:
+  echo: true
+  message: false
+  warning: false
+  eval: true
+  fig-width: 13
+  fig-height: 8
+
+
+# for .rmd files
+knitr:
+  opts_chunk:
+    echo: true
+    error: false
+    warning: false
+    message: false
+    cache: false
+
+params:
+  data_updated: !expr format(Sys.Date(), "%B %Y")
+---
+
+
+--- END YAML PRESETS ---
+
+
+
+Current setup chunks
+
+Paste my current setup chunks below exactly as I use them:
+
+--- BEGIN SETUP CHUNKS ---
+
+
+```{r}
+#| label: setup
+#| include: false
+
+# Capture current filename for use in document
+file_name <- if (!base::is.null(knitr::current_input())) {
+  paste0(tools::file_path_sans_ext(knitr::current_input()), ".qmd")
+} else {
+  "interactive_session.qmd"
+}
+
+file_stem <- tools::file_path_sans_ext(file_name)
+
+
+
+# Download button helpers live here; knitr::is_html_output() guard is inside the helpers so they silently no-op when rendering to typst
+
+# source(here::here("R", "download_button_helpers.R"))
+
+
+# Options
+options(scipen = 999)
+options(DT.options = list(dom = 'pBlfrti')) # Add buttons, filtering, and top (t) pagination controls
+options(shiny.maxRequestSize = 50 * 1024^2) # Set upload maximum to 50 MB
+options(tigris_use_cache = TRUE)
+options(device = "RStudioGD")
+
+# Set seed for reproducibility
+base::set.seed(123)
+
+```
+
+
+--- END SETUP CHUNKS ---
+
+
+
+Current styling chunks
+
+Paste my current styling chunks below exactly as I use them:
+
+--- BEGIN STYLING CHUNKS ---
+
+```{r}
+#| label: styling
+#| include: false
+
+# Flextable defaults:
+flextable::set_flextable_defaults(
+  font.size = 14,
+  font.family = "Cabin",
+  font.color = "black",
+  table.layout = "fixed",
+  border.color = "darkgray",
+  padding.top = 3, padding.bottom = 3,
+  padding.left = 4, padding.right = 4,
+  line_spacing = 1.3,
+  digits = 2,
+  decimal.mark = ".",
+  big.mark = " ",
+  na_str = "<na>",
+  theme_fun = base::identity,          # <-- add this
+  post_process_html = identity,
+  post_process_docx = identity
+)
+
+# Standard table styler: blue italic title row + palegreen column header row.
+# Defined here so all QMDs that source this setup get the same presentation
+# without depending on census_helpers.R for a purely cosmetic function.
+ds_style_flextable <- function(ft, title = NULL) {
+  if (!base::is.null(title)) {
+    ft <- flextable::add_header_lines(ft, values = title)
+    ft <- flextable::color(ft, i = 1, part = "header", color = "blue")
+    ft <- flextable::italic(ft, i = 1, part = "header")
+    ft <- flextable::align(ft, i = 1, part = "header", align = "left")
+    ft <- flextable::fontsize(ft, i = 1, part = "header", size = 12)
+    ft <- flextable::bg(ft, i = 1, part = "header", bg = "white")
+    ft <- flextable::bg(ft, i = 2, part = "header", bg = "palegreen")
+  } else {
+    ft <- flextable::bg(ft, i = 1, part = "header", bg = "palegreen")
+  }
+  ft <- flextable::autofit(ft)
+  ft
+}
+
+
+
+# Set global theme for consistent plots
+ggplot2::theme_set(
+  ggplot2::theme_minimal(base_size = 20) +
+    ggplot2::theme(
+      plot.title.position = "plot",
+      plot.title = ggtext::element_textbox_simple(
+        family = "Cabin",
+        face = "bold",
+        color = "darkgreen",
+        size = 28,
+        fill = "yellow",
+        lineheight = 0.9,
+        padding = ggplot2::margin(5.5, 5.5, 0.0, 5.5),
+        margin = ggplot2::margin(0, 0, 5.5, 0)
+      ),
+      plot.subtitle = ggtext::element_textbox_simple(
+        family = "Cabin",
+        color = "darkgreen",
+        face = "bold",
+        size = 22,
+        fill = "yellow",
+        lineheight = 0.9,
+        padding = ggplot2::margin(5.5, 5.5, 5.5, 5.5),
+        margin = ggplot2::margin(0.0, 0, 5.5, 0)
+      ),
+      plot.caption = ggtext::element_markdown(
+        family = "Cabin",
+        size = 18,
+        hjust = 1,
+        color = "darkblue",
+        face = "italic",
+        fill = "yellow",
+        lineheight = 1.0
+      ),
+      axis.text.x = ggtext::element_markdown(
+        family = "Cabin",
+        face = "bold",
+        color = "blue",
+        size = 18,
+        angle = 45,
+        hjust = 1
+      ),
+        # ggplot2::element_blank(),
+      axis.title.x = ggtext::element_markdown(
+        family = "Cabin",
+        face = "bold",
+        color = "blue",
+        size = 18),
+        # ggplot2::element_blank(),
+      axis.text.y = ggtext::element_markdown(
+        family = "Cabin",
+        face = "bold",
+        color = "blue",
+        size = 18,
+        angle = 45,
+        hjust = 1
+      ),
+        # ggplot2::element_blank(),
+      axis.title.y = ggtext::element_markdown(
+        family = "Cabin",
+        face = "bold",
+        color = "blue",
+        size = 12),
+        # ggplot2::element_blank(),
+      strip.text = ggtext::element_markdown(
+        family = "Cabin",
+        color = "black",
+        size = 18,
+        face = "italic",
+        margin = ggplot2::margin(2, 0, 0.5, 0, "lines")
+      ),
+      axis.text = ggtext::element_markdown(
+        family = "Cabin",
+        color = "black"),
+      panel.background = ggplot2::element_rect(fill = "white", color = NA),
+      plot.background = ggplot2::element_rect(fill = "white", color = NA),
+      legend.position = "none",
+      panel.spacing.x = grid::unit(1.5, "cm"),
+      panel.spacing.y = grid::unit(1.5, "cm"),
+      plot.margin = ggplot2::margin(20, 20, 20, 20, "pt")
+    )
+)
+
+```
+
+
+--- END STYLING CHUNKS ---
+
+
+Begin Filename Disclosure Coding
+
+\
+
+#### **Filename:**
+
+::: {.content-visible when-format="html"}
+[`r file_name`]{style="word-break: break-all; font-size: 1.00em;"}
+:::
+
+```{=typst}
+#let wrap_underscores(s) = s.replace("_", "_\u{200B}")
+#text(size: 16pt)[#raw(wrap_underscores("`r file_name`"))]
+```
+
+\
+\
+
+End of filename Disclosure Coding

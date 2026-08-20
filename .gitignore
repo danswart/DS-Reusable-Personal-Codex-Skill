@@ -1,0 +1,25 @@
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# R and RStudio session state
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Quarto/R Markdown generated output
+*_files/
+*_cache/
+.quarto/
+/.quarto/
+/*.html
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example

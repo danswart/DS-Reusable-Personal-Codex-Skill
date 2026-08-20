@@ -1,0 +1,30 @@
+---
+title: "{{TITLE}}"
+author:
+  - name: "Dan Swart, CPA (ret)"
+date: today
+date-format: long
+format:
+  revealjs:
+    slide-number: true
+    transition: fade
+    code-overflow: wrap
+    center: true
+    smaller: true
+    scrollable: true
+    chalkboard: true
+    multiplex: false
+    theme: solarized
+    reference-location: margin
+    code-block-height: 650px
+execute:
+  echo: true
+  message: false
+  warning: false
+  fig-width: 13
+  fig-height: 8
+---
+
+## {{TITLE}}
+
+{{BODY}}

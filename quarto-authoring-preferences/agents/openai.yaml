@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quarto Authoring Preferences"
+  short_description: "Create and synchronize Dan’s Quarto projects"
+  default_prompt: "Use $quarto-authoring-preferences to create or synchronize a Quarto project with my established preferences."

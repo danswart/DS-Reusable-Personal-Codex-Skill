@@ -1,0 +1,243 @@
+---
+title: "How to Use the Quarto Authoring Preferences Skill"
+subtitle: "Creating, revising, reviewing, and synchronizing Quarto projects"
+description: "Practical prompts and workflows for using the personal Quarto Authoring Preferences Codex skill."
+author:
+  - name: "Dan Swart, CPA (ret)"
+date: today
+date-format: long
+format:
+  html:
+    code-copy: true
+    code-link: true
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-block-bg: "#FAEBD7"
+    code-block-border-left: "#31BAE9"
+    embed-resources: true
+    include-after-body:
+      - text: |
+          <script src="reference-backlinks.js"></script>
+    css:
+      - swart.css
+      - tachyons.min.css
+      - r-colors.css
+    fontsize: 18pt
+    lightbox: true
+    page-layout: full
+    fig-width: 13
+    fig-height: 8
+    fig-dpi: 300
+    html-math-method: katex
+    df-print: paged
+    toc: true
+    toc-location: right
+    link-citations: true
+    linestretch: 1.0
+editor: source
+execute:
+  echo: true
+  message: false
+  warning: false
+  eval: true
+  fig-width: 13
+  fig-height: 8
+knitr:
+  opts_chunk:
+    echo: true
+    error: false
+    warning: false
+    message: false
+    cache: false
+params:
+  data_updated: !expr format(Sys.Date(), "%B %Y")
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+file_name <- if (!base::is.null(knitr::current_input())) {
+  base::basename(knitr::current_input())
+} else {
+  "interactive_session.qmd"
+}
+
+file_stem <- tools::file_path_sans_ext(file_name)
+
+base::options(scipen = 999)
+base::set.seed(123)
+```
+
+# Overview
+
+The simplest and most reliable way to use the skill is to name it explicitly as
+`$quarto-authoring-preferences` and identify the relevant project folder or QMD
+file. Codex may also select the skill automatically from its trigger description,
+but explicit invocation removes ambiguity.
+
+The skill supports new standalone QMD files, HTML reports, code-along workbooks,
+analytical reports, multi-document projects, Shiny projects, RevealJS
+presentations, and Typst or print documents. It preserves the `13 × 8` source
+figure format for wide longitudinal and analytical graphics.
+
+# Beginning a New Project
+
+Open the parent folder in Codex and describe the intended deliverable, title,
+features, and output format.
+
+## Analytical report example
+
+> Use `$quarto-authoring-preferences` to create a new analytical-report Quarto
+> project in `2026-longitudinal-analysis`.
+>
+> Title: “Longitudinal Program Analysis.”
+>
+> It will use ggplot2, flextable, and srvyr. Keep the `13 × 8` figure default,
+> render the HTML output, validate the project, and report the preferences
+> applied.
+
+## Standalone HTML example
+
+> Use `$quarto-authoring-preferences` to create a new standalone HTML QMD named
+> `board-report.qmd`. Use my standard appearance and include DT tables and
+> citation backlinks.
+
+## RevealJS example
+
+> Use `$quarto-authoring-preferences` to create a RevealJS presentation in
+> `annual-results-slides`. Preserve the wide longitudinal-chart formatting and
+> render the presentation.
+
+## Typst example
+
+> Use `$quarto-authoring-preferences` to create a Typst analytical report. Keep
+> plots at the `13 × 8` source ratio, constrain them to the printable area, and
+> render the PDF.
+
+## Supported project descriptions
+
+The skill classifies each new deliverable using one of the following document or project profile descriptions. Using these profiles helps Codex choose the appropriate template, output settings, support files, and validation workflow.:
+
+- `standalone-html`
+- `html-report`
+- `code-along`
+- `analytical-report`
+- `multi-html`
+- `shiny`
+- `revealjs`
+- `typst`
+
+You do not need to remember these exact names. Natural descriptions such as
+“create an HTML analytical report” or “create a code-along workbook” are
+sufficient. The creation workflow refuses to overwrite a nonempty target.
+
+# Revising an Existing Project
+
+State both the substantive revision and whether the skill should standardize,
+synchronize, validate, or render the project.
+
+## Substantive revision
+
+> Use `$quarto-authoring-preferences` to revise the project in this folder.
+> Improve the narrative and chart explanations in `analysis.qmd`, preserve the
+> analytical conclusions, standardize it to my HTML-report preferences, render
+> it, and report all changes.
+
+## Focused QMD revision
+
+> Use `$quarto-authoring-preferences` to revise `county-trends.qmd`. Add a
+> longitudinal population chart using the existing data, retain the `13 × 8`
+> format, apply my ggplot theme, and render the document. Do not change unrelated
+> sections.
+
+## Support-file synchronization
+
+> Use `$quarto-authoring-preferences` to synchronize this managed Quarto project
+> with the current skill assets. Preserve local modifications, create conflict
+> candidates where necessary, validate the project, and report updated,
+> unchanged, and conflicted files.
+
+The requested action determines the scope:
+
+- **Revise** authorizes changes to QMD content and appropriate configuration.
+- **Synchronize** compares and updates skill-managed support files using recorded
+  checksums.
+- **Review** is read-only unless the request also explicitly authorizes applying
+  the findings.
+
+# Reviewing and Updating Every QMD in a Folder
+
+Open the project folder as the active workspace and use a comprehensive prompt.
+
+## Review and update immediately
+
+> Use `$quarto-authoring-preferences` to review this entire Quarto project and
+> update every QMD file under the project folder.
+>
+> For each QMD:
+>
+> - identify its output format and purpose;
+> - preserve its title, author, content, analytical logic, and project-specific
+>   settings;
+> - apply the appropriate universal, format-specific, and detected
+>   feature-specific preferences;
+> - move shared settings into `_quarto.yml`, `R/quarto_setup.R`, or
+>   `R/quarto_styling.R` when appropriate;
+> - preserve local support-file modifications and report conflicts;
+> - confirm all referenced files exist;
+> - render every supported output; and
+> - report which files changed and which preferences were applied.
+>
+> Do not modify unrelated files.
+
+## Review before making changes
+
+> Use `$quarto-authoring-preferences` to audit every QMD in this folder. First
+> report inconsistencies, proposed changes, missing dependencies, and possible
+> conflicts. Do not modify anything until I approve the proposal.
+
+After reviewing the proposal, respond with:
+
+> Approved. Apply the proposed changes using
+> `$quarto-authoring-preferences`, render all affected QMD files, and report the
+> results.
+
+## Audit and update in one step
+
+> Use `$quarto-authoring-preferences` to audit and update every QMD in this
+> folder now. Preserve project-specific choices, make no silent overwrites,
+> render the affected documents, and summarize all changes and conflicts.
+
+# Managed and Unmanaged Projects
+
+Projects created by the skill contain `.codex-quarto-preferences.json`. This
+manifest records managed support files and their checksums, allowing the skill
+to distinguish unchanged files from local modifications during synchronization.
+
+Older projects without the manifest can still be reviewed and standardized.
+They are treated as unmanaged existing projects, so Codex inspects and adapts
+them cautiously rather than assuming ownership of their files.
+
+# Recommended Prompt Checklist
+
+For the clearest result, include:
+
+1. the explicit skill name, `$quarto-authoring-preferences`;
+2. the target folder or QMD filename;
+3. the intended document type and output format;
+4. relevant packages or features;
+5. whether Codex may edit or should only review;
+6. whether shared support files should be synchronized;
+7. whether affected outputs should be rendered; and
+8. any files or sections that must remain unchanged.
+
+# Further Information
+
+See the [OpenAI Skills and Plugins documentation](https://learn.chatgpt.com/docs/skills-and-plugins)
+for general information about reusable Codex workflows.
+
+#### **Filename:**
+
+[`r file_name`]{style="word-break: break-all; font-size: 1.00em;"}

@@ -1,0 +1,30 @@
+---
+title: "{{TITLE}}"
+author:
+  - name: "Dan Swart, CPA (ret)"
+date: today
+date-format: long
+format:
+  typst:
+    margin:
+      x: 1in
+      y: 1in
+    toc: true
+    fontsize: 16pt
+    mainfont: "Cabin"
+    fig-width: 13
+    fig-height: 8
+    fig-dpi: 300
+execute:
+  echo: true
+  message: false
+  warning: false
+  fig-width: 13
+  fig-height: 8
+---
+
+# Overview
+
+{{BODY}}
+
+Figures retain the 13-by-8 source aspect ratio and are constrained by the printable text width.
